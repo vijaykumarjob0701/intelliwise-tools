@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Graphing calculator | Intelliwise Tools</title>
+  <meta name="description" content="A free online graphing calculator: plot functions, implicit equations, inequalities and points, with automatic sliders. Pan and zoom with mouse, wheel or touch.">
+  <link rel="canonical" href="https://tools.theintelliwise.com/graphing/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Graphing calculator | Intelliwise Tools">
+  <meta property="og:description" content="Plot functions, equations, inequalities and points with automatic sliders.">
+  <!-- Google Analytics 4: same property as blogs.theintelliwise.com -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-57ZMP2XQLQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-57ZMP2XQLQ', { content_group: 'tools' });
+  </script>
+  <link rel="stylesheet" href="/assets/header/header.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/graphing/graphing.css">
+  <script src="/assets/header/header.js" defer></script>
+  <script src="/graphing/engine.js" defer></script>
+  <script src="/graphing/app.js" defer></script>
+</head>
+<body class="app">
+<!-- IW header v2 — canonical: https://theintelliwise.com/assets/header/ -->
+<header class="iw-top" data-iw-site="tools">
+  <div class="iw-wrap iw-bar">
+    <a class="iw-brand" href="https://theintelliwise.com/" aria-label="The Intelliwise home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><path d="M14.8 10.8 8.6 16l6.2 5.2"/><path d="M18.6 10.8 13.8 21.2"/><path d="M19.4 10.8 23.6 16l-4.2 5.2"/></g></svg>
+      The Intelliwise
+    </a>
+    <button class="iw-menu-btn" type="button" aria-expanded="false" aria-controls="iw-nav">Menu</button>
+    <nav class="iw-nav" id="iw-nav" aria-label="Main">
+      <a href="https://blogs.theintelliwise.com/">Blogs</a>
+      <a href="https://ai-skills.theintelliwise.com/">AI Skills</a>
+      <a href="https://games.theintelliwise.com/">Games</a>
+      <a href="https://explorer.theintelliwise.com/">Explorer</a>
+      <a href="https://courses.theintelliwise.com/" class="iw-soon">Courses</a>
+      <a href="https://tools.theintelliwise.com/">Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="gc" id="gc">
+  <aside class="panel" aria-label="Expressions">
+    <div class="phead">
+      <button type="button" class="pbtn primary" id="btn-add">+ Add</button>
+      <button type="button" class="pbtn" id="btn-keys" title="Show or hide the on-screen keys">Keys</button>
+      <button type="button" class="pbtn" id="btn-share" title="Copy a link to this graph">Share</button>
+      <button type="button" class="pbtn" id="btn-clear">Clear</button>
+    </div>
+    <div class="scroll" id="scroll">
+    <div class="rows" id="rows"></div>
+    <div class="tips">
+      <p class="tip-t">Try</p>
+      <div class="chips">
+        <button type="button" class="example" data-e="y = a sin(b x)">y = a sin(b x)</button>
+        <button type="button" class="example" data-e="x^2 + y^2 = 16">x² + y² = 16</button>
+        <button type="button" class="example" data-e="y = |x| - 3">y = |x| − 3</button>
+        <button type="button" class="example" data-e="y &lt;= x^2/4">y ≤ x²/4</button>
+        <button type="button" class="example" data-e="x = 2">x = 2</button>
+        <button type="button" class="example" data-e="(1, 2)">(1, 2)</button>
+        <button type="button" class="example" data-e="y = tan(x)">y = tan(x)</button>
+        <button type="button" class="example" data-e="y = ln(x)">y = ln(x)</button>
+      </div>
+      <p class="hint">Free letters such as <b>a</b> become sliders. Drag to pan, scroll or pinch to zoom (Shift stretches x, Alt stretches y).</p>
+      <a class="back" href="/">&larr; All tools</a>
+    </div>
+    </div>
+    <div class="keypad" id="keypad" hidden aria-label="On-screen keys"></div>
+  </aside>
+  <section class="stage" id="stage">
+    <canvas id="cv" aria-label="Graph. Drag to pan, scroll or pinch to zoom."></canvas>
+    <button type="button" class="pbtn float tl" id="btn-panel" aria-expanded="true">Hide expressions</button>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button type="button" id="z-in" aria-label="Zoom in">+</button>
+      <button type="button" id="z-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="z-home" aria-label="Reset view" title="Reset view">&#8962;</button>
+      <button type="button" id="z-sq" aria-label="Equal axis scale" title="Make x and y scale equal">1:1</button>
+    </div>
+    <div class="readout" id="readout" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+</div>
+<noscript><p style="padding:1rem">The graphing calculator needs JavaScript.</p></noscript>
+</body>
+</html>
